@@ -64,7 +64,8 @@
   },
   "start": {
     "program": ["mua3launcher.exe"],
-    "args": ["--play"]
+    "args": ["--play"],
+    "opens": "game"
   },
   "config": [
     {
@@ -362,5 +363,17 @@
     { "id": "cache", "label": "Shader cache", "help": "Shaders the game has built, so later levels don't stutter. Clearing only helps if graphics look wrong after an update.", "clear": "data/cache" }
   ],
   "exit_codes": { "0": "ok" },
-  "looks": { "graphics": "vulkan" }
+  "looks": { "graphics": "vulkan" },
+  "system": {
+    "windows": { "version": "10", "graphics": { "vulkan": "1.3" } },
+    "minimum": {
+      "os": "Windows 10 or 11 (64-bit)",
+      "cpu": "A CPU with AVX2 (Intel 4th gen / AMD Ryzen or newer)",
+      "cpu_features": ["avx2"],
+      "gpu": "A graphics driver with Vulkan 1.3",
+      "ram": "8 GB",
+      "storage": "About 2 GB free for the setup (about 0.5 GB stays)"
+    },
+    "notes": "16 GB or more makes the setup faster: it compiles more files at once."
+  }
 }
